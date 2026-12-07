@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1c">
+  <title>吳易鴻的遊戲基地</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d1c;
+      --panel: rgba(20, 28, 53, .82);
+      --text: #f4f7ff;
+      --muted: #aab5d1;
+      --line: rgba(150, 173, 255, .2);
+      --accent: #7c5cff;
+      --accent2: #00d9ff;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .35);
+    }
+    body.light {
+      color-scheme: light;
+      --bg: #eef2ff;
+      --panel: rgba(255, 255, 255, .9);
+      --text: #17203a;
+      --muted: #596782;
+      --line: rgba(62, 82, 140, .18);
+      --shadow: 0 22px 60px rgba(52, 69, 120, .15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(124, 92, 255, .25), transparent 38%),
+        radial-gradient(ellipse at 90% 25%, rgba(0, 217, 255, .16), transparent 32%),
+        var(--bg);
+      transition: background .3s, color .3s;
+    }
+    .shell { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 26px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 1px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white; box-shadow: 0 0 28px rgba(124,92,255,.4); font-size: 22px;
+    }
+    .theme-btn {
+      border: 1px solid var(--line); background: var(--panel); color: var(--text);
+      border-radius: 999px; padding: 10px 16px; cursor: pointer; font: inherit;
+    }
+    .hero { text-align: center; padding: 62px 0 46px; }
+    .eyebrow {
+      display: inline-block; color: var(--accent2); font-size: 12px; font-weight: 800;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0; font-size: clamp(36px, 7vw, 66px); line-height: 1.15;
+      letter-spacing: 2px; text-shadow: 0 0 32px rgba(124,92,255,.28);
+    }
+    .hero p { color: var(--muted); font-size: 17px; margin: 18px auto 0; max-width: 560px; line-height: 1.8; }
+    .glow-line {
+      width: 110px; height: 4px; margin: 28px auto 0; border-radius: 9px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 20px rgba(0,217,255,.5);
+    }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 20px 0 18px; }
+    .section-heading h2 { margin: 0; font-size: 22px; }
+    .section-heading span { color: var(--muted); font-size: 13px; }
+    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 70px; }
+    .game-card {
+      position: relative; overflow: hidden; padding: 28px; min-height: 330px;
+      border: 1px solid var(--line); border-radius: 24px; background: var(--panel);
+      box-shadow: var(--shadow); backdrop-filter: blur(14px);
+      display: flex; flex-direction: column; transition: transform .25s, border-color .25s;
+    }
+    .game-card:hover { transform: translateY(-7px); border-color: rgba(0,217,255,.55); }
+    .game-card::before {
+      content: ""; position: absolute; width: 210px; height: 210px; right: -70px; top: -85px;
+      border-radius: 50%; background: var(--orb); filter: blur(2px); opacity: .17;
+    }
+    .rps { --orb: #a58bff; --card-accent: #a58bff; }
+    .dice { --orb: #00d9ff; --card-accent: #00d9ff; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; position: relative; }
+    .game-icon {
+      display: grid; place-items: center; width: 76px; height: 76px; border-radius: 22px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 28%, transparent), rgba(255,255,255,.04));
+      border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent); font-size: 39px;
+    }
+    .tag {
+      color: var(--card-accent); border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+      border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    }
+    .game-card h3 { font-size: 25px; margin: 25px 0 10px; position: relative; }
+    .game-card p { color: var(--muted); line-height: 1.8; margin: 0 0 25px; position: relative; }
+    .play {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      margin-top: auto; padding: 13px 18px; border-radius: 13px; text-decoration: none;
+      color: white; font-weight: 800; letter-spacing: .5px;
+      background: linear-gradient(100deg, var(--card-accent), #5b6dff);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--card-accent) 25%, transparent);
+      transition: filter .2s, transform .2s;
+    }
+    .play:hover { filter: brightness(1.13); transform: scale(1.02); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; padding: 22px 0 30px; font-size: 12px; }
+    @media (max-width: 700px) {
+      .hero { padding: 44px 0 36px; }
+      .games { grid-template-columns: 1fr; }
+      .game-card { min-height: 300px; }
+      .section-heading span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="brand-mark">✦</div><span>GAME ZONE</span></div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切換深色或淺色模式">☀️ 切換模式</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">PLAYER ONE · READY?</div>
+        <h1>吳易鴻的遊戲基地</h1>
+        <p>歡迎來到專屬遊戲大廳！選擇你的挑戰，展現實力，現在就開始冒險吧。</p>
+        <div class="glow-line"></div>
+      </section>
+
+      <section aria-labelledby="gamesTitle">
+        <div class="section-heading">
+          <h2 id="gamesTitle">🎮 遊戲選單</h2>
+          <span>SELECT YOUR GAME</span>
+        </div>
+        <div class="games">
+          <article class="game-card rps">
+            <div class="game-top">
+              <div class="game-icon" aria-hidden="true">✊</div>
+              <span class="tag">反應・策略</span>
+            </div>
+            <h3>猜拳終極大對決</h3>
+            <p>出拳決勝負！和對手展開刺激的猜拳對戰，猜測對方的選擇，爭取最後勝利。</p>
+            <a class="play" href="rps.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+          </article>
+
+          <article class="game-card dice">
+            <div class="game-top">
+              <div class="game-icon" aria-hidden="true">🎲</div>
+              <span class="tag">運氣・對決</span>
+            </div>
+            <h3>擲雙骰子大對決</h3>
+            <p>命運就在骰子之間！擲出兩顆骰子，比較點數總和，看看今天誰的手氣最旺。</p>
+            <a class="play" href="dice.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 吳易鴻的遊戲基地 · HAVE FUN & GOOD LUCK</footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      themeToggle.textContent = isLight ? '🌙 切換模式' : '☀️ 切換模式';
+    });
+  </script>
+</body>
+</html>
